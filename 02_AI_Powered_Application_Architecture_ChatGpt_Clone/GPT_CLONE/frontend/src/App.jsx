@@ -35,6 +35,7 @@ function App() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  // Fetch conversations from the backend
   const fetchConversations = async () => {
     try {
       const response = await axios.get(
@@ -49,16 +50,18 @@ function App() {
     }
   };
 
+  // Fetch conversations when the user is authenticated
   useEffect(() => {
     if (!user) return;
 
     const loadConversations = async () => {
       await fetchConversations();
-    };
 
+    };
     loadConversations();
   }, [user]);
 
+  // Scroll to the bottom whenever conversations or loading state changes
   useEffect(() => {
     scrollToBottom();
   }, [conversations, isLoading]);
@@ -72,6 +75,7 @@ function App() {
     setUser(null);
   };
 
+  //
   const handleSendMessage = async (question) => {
     // Optimistically add user message
     const tempUserMessage = {
