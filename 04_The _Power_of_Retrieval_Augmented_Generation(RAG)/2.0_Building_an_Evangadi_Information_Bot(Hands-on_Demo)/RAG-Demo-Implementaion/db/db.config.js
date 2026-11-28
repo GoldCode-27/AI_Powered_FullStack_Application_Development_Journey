@@ -14,7 +14,7 @@ export const dbConfig = {
 };
 
 // A connection pool reuses connections instead of opening one per query
-export const db = mysql.createPool(dbConfig);
+ export const db = mysql.createPool(dbConfig);
 
 /**
  * Run a parameterized SQL query and return only the rows/result.
