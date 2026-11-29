@@ -1,11 +1,8 @@
 import { StatusCodes } from 'http-status-codes';
 import { getUploadedText } from '../../../utils/ingest-text.js';
-import {
-  ingestMysqlService,
-  queryMysqlService,
-} from '../service/mysql.service.js';
+import { ingestMysqlService, queryMysqlService } from '../service/mysql.service.js';
 
-/**
+/**  
  * POST /api/mysql
  * Ingest step: read the uploaded text, then hand it to the service which
  * chunks, embeds, and stores it. Controllers stay thin; logic lives in services.

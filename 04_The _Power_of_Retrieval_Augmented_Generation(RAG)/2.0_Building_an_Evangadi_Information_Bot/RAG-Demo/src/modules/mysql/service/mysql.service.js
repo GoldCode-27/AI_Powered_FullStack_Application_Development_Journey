@@ -28,7 +28,7 @@ const ensureTable = async () => {
  * @param {string} text
  * @returns {Promise<{chunkCount: number, store: string}>}
  */
-export const ingestMysqlService = async text => {
+export const ingestMysqlService = async (text) => {
   const chunks = chunkText(text);
   if (chunks.length === 0) {
     const error = new Error('No text chunks found in the uploaded file.');
@@ -43,13 +43,18 @@ export const ingestMysqlService = async text => {
   // Embed and insert one chunk at a time
   for (const chunk of chunks) {
     const embedding = await getDocumentEmbedding(chunk);
+    const FormattedEbedding = JSON.stringify(embedding);
+    
     await executeQuery(
       'INSERT INTO handbook_pages (content, embedding) VALUES (?, ?)',
-      [chunk, JSON.stringify(embedding)],
+      [chunk, FormattedEbedding],
     );
   }
 
-  return { chunkCount: chunks.length, store: 'mysql' };
+  return { 
+    chunkCount: chunks.length,
+    store: 'mysql' 
+  };
 };
 
 /**
