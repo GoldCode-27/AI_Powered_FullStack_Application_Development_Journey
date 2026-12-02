@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import { safeExecute } from "../../../../db/config.js";
-import { BadRequestError, UnauthenticatedError } from "../../../utils/index.js";
+import { BadRequestError, UnauthenticatedError } from "../../../utils/errors/index.js";
 
 const JWT_SECRET = process.env.JWT_SECRET;
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || "1d";
