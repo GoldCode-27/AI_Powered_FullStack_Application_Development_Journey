@@ -10,35 +10,32 @@ Express API for teaching Retrieval-Augmented Generation (RAG) with three vector 
 ## Setup
 
 ```bash
-cd backend
-cp .env.example .env
-# Add GEMINI_API_KEY and other keys to .env
 npm install
+```
+
+Create a `.env` file in this project directory and configure `GEMINI_API_KEY`, `PORT`, and the MySQL connection settings (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASS`, `DB_NAME`). Gemini is used for embeddings and answer generation.
+
+**MySQL:** MySQL must be reachable before the API starts, even when you only use ChromaDB. Create the database first:
+
+```powershell
+Get-Content .\db\schema.sql | mysql -u root -p
+```
+
+**ChromaDB:** Install and start Docker Desktop. In one terminal from this project directory, start the Chroma server:
+
+```powershell
+npm run chroma
+```
+
+In a second terminal, from the same directory, start the API:
+
+```powershell
 npm run dev
 ```
 
-**MySQL:** create the database first (required — the API server checks the DB connection on startup, even when you only use Chroma or Pinecone):
+The Docker volume `evangadi-chroma-data` keeps vectors when the container stops. The Express API connects to Chroma at `http://localhost:8000`.
 
-```bash
-mysql -u root -p < db/schema.sql
-```
-
-**ChromaDB:** install root dependencies, start the local Chroma server, then use the API.
-
-1. From `backend/`, add `GEMINI_API_KEY` to `.env` (embeddings and answers use Gemini).
-2. In a **second terminal**, from the project root (`rag-demo/`):
-
-```bash
-cd ..
-npm install    # installs the chroma CLI (not just backend deps)
-npm run chroma # starts Chroma on http://localhost:8000
-```
-
-3. Keep the backend running (`npm run dev` in `backend/`).
-
-**Storage:** vectors persist on disk at `rag-demo/chroma-data/` (created on first `npm run chroma`). The Express API does not write files directly — it talks to the Chroma server over HTTP.
-
-**Optional env** (in `backend/.env`):
+**Optional env** (in the project-root `.env`):
 
 | Variable            | Default             | Purpose                       |
 | ------------------- | ------------------- | ----------------------------- |
