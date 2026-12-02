@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "dev": "nodemon server.js",
-    "chroma": "docker run --rm -p 8000:8000 -v evangadi-chroma-data:/chroma/chroma chromadb/chroma"
+    "chroma": "docker run --rm -p 8000:8000 -v evangadi-chroma-data:/data chromadb/chroma"
   },
   "keywords": [],
   "author": "",
